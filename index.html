@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitecta de CVA | Simulador interactivo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CVA</div>
+        <div>
+          <h1>Arquitecta de CVA</h1>
+          <p>Simulador interactivo de diseño tecnopedagógico</p>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-label-row">
+          <span>Avance del diseño</span>
+          <strong id="progressText">0/7</strong>
+        </div>
+        <div class="progress-bar"><span id="progressBar"></span></div>
+      </div>
+
+      <nav class="phase-nav" id="phaseNav"></nav>
+
+      <div class="sidebar-card compact">
+        <h3>Radar de consistencia</h3>
+        <div class="radar-grid" id="radarGrid"></div>
+      </div>
+
+      <div class="sidebar-card compact">
+        <h3>Alertas activas</h3>
+        <ul id="globalAlerts" class="mini-list"></ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="hero">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <div class="hero-text">
+          <span class="eyebrow">Diseño de Comunidades Virtuales de Aprendizaje</span>
+          <h2>Diseña una comunidad, no solo un aula virtual</h2>
+          <p>
+            Explora 7 fases de decisión no lineales. Compara opciones, detecta tensiones,
+            revisa riesgos, toma notas y construye una propuesta situada para contextos
+            de educación superior, posgrado o formación docente.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary" id="goSummaryTop">Ver síntesis</button>
+          <button class="secondary" id="printSummaryTop">Descargar ficha final</button>
+        </div>
+      </header>
+
+      <section class="intro-panels compact-intro">
+        <details class="panel intro-detail" open>
+          <summary>Cómo usar el simulador</summary>
+          <p>Recorre las fases en el orden que quieras, elige una alternativa y revisa la devolución pedagógica. Puedes volver, ajustar y contrastar decisiones en cualquier momento.</p>
+        </details>
+        <details class="panel intro-detail">
+          <summary>Qué dimensiones pone en juego</summary>
+          <p>Articula contexto, propósito, ecosistema, participación, roles, normas y evaluación, desde una mirada social, pedagógica y tecnológica.</p>
+        </details>
+        <details class="panel intro-detail">
+          <summary>Cómo trabajarlo en grupo</summary>
+          <p>Sirve para talleres y jornadas: cada fase incluye una pregunta para debate, una tensión real y un espacio breve de reflexión compartida.</p>
+        </details>
+      </section>
+
+      <section id="phaseContainer"></section>
+
+      <section class="summary-section" id="summarySection">
+        <div class="summary-header">
+          <div>
+            <span class="eyebrow">Pantalla final obligatoria</span>
+            <h2>Tu CVA diseñada</h2>
+            <p>Una síntesis integral de decisiones, fortalezas, riesgos, tensiones y próximos pasos para implementar tu comunidad.</p>
+          </div>
+          <div class="summary-actions">
+            <button class="primary" id="downloadSummaryBtn">Descargar ficha</button>
+            <button class="secondary" id="printSummaryBtn">Imprimir / Guardar PDF</button>
+            <button class="ghost" id="resetBtn">Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card large">
+            <h3>Identidad de la comunidad</h3>
+            <label>Nombre o identidad posible</label>
+            <input type="text" id="communityName" placeholder="Ej.: Red de prácticas reflexivas en educación superior" />
+            <label>Propósito sintético</label>
+            <textarea id="communityPurpose" rows="3" placeholder="¿Qué cambio central busca provocar esta comunidad?"></textarea>
+          </article>
+
+          <article class="summary-card">
+            <h3>Fortalezas del diseño</h3>
+            <ul id="strengthsList"></ul>
+          </article>
+
+          <article class="summary-card">
+            <h3>Riesgos detectados</h3>
+            <ul id="risksList"></ul>
+          </article>
+
+          <article class="summary-card">
+            <h3>Tensiones pedagógicas</h3>
+            <ul id="tensionsList"></ul>
+          </article>
+
+          <article class="summary-card">
+            <h3>Recomendaciones de mejora</h3>
+            <ul id="recommendationsList"></ul>
+          </article>
+
+          <article class="summary-card">
+            <h3>Complejidad estimada</h3>
+            <div id="complexityBadge" class="complexity-badge">Inicial</div>
+            <p id="complexityText"></p>
+          </article>
+
+          <article class="summary-card large">
+            <h3>Checklist para ponerla en marcha</h3>
+            <div id="checklistGrid" class="checklist-grid"></div>
+          </article>
+
+          <article class="summary-card large">
+            <h3>Decisiones por fase</h3>
+            <div id="decisionSummary"></div>
+          </article>
+
+          <article class="summary-card large">
+            <h3>Bibliografía breve sugerida</h3>
+            <ul class="biblio-list">
+              <li>Litwin, Edith. La mediación pedagógica y el sentido didáctico de las propuestas en entornos mediados.</li>
+              <li>Prieto Castillo, Daniel. Comunicación educativa, interaprendizaje, vínculo y producción compartida de sentido.</li>
+              <li>Salinas, Jesús. Entornos virtuales, comunidades de aprendizaje, flexibilidad y organización pedagógica mediada por tecnologías.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="compareModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="modal"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" data-close="modal">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <template id="phaseTemplate">
+    <section class="phase-card" data-phase-id="">
+      <div class="phase-top">
+        <div>
+          <span class="phase-number"></span>
+          <h2 class="phase-title"></h2>
+          <p class="phase-question"></p>
+        </div>
+        <button class="secondary small compare-btn">Comparar opciones</button>
+      </div>
+
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="choice-list"></div>
+
+          <details class="expand-card">
+            <summary>Claves de esta decisión</summary>
+            <div class="enable-limit"></div>
+          </details>
+
+          <details class="expand-card">
+            <summary>Caso breve</summary>
+            <div class="case-text"></div>
+          </details>
+
+          <details class="expand-card">
+            <summary>Tensión para debatir</summary>
+            <div class="debate-grid"></div>
+          </details>
+
+          <details class="expand-card">
+            <summary>Marco conceptual</summary>
+            <div class="conceptual-text"></div>
+          </details>
+        </div>
+
+        <aside class="phase-side">
+          <div class="feedback-card">
+            <h3>Lectura pedagógica</h3>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="question-card">
+            <h3>Pregunta para debate grupal</h3>
+            <p class="debate-question"></p>
+          </div>
+
+          <div class="question-card">
+            <h3>Tu nota de trabajo</h3>
+            <textarea class="reflection-input" rows="5" placeholder="Escribe dudas, decisiones difíciles, alertas o ideas para conversar con otros/as..."></textarea>
+          </div>
+
+          <div class="question-card">
+            <h3>Pregunta provocadora</h3>
+            <p class="provocative-question"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
